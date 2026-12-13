@@ -2,16 +2,32 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="مراد ضاوي، مصمم ومطور مواقع في الرياض. تصفح مشاريع المواقع والمتاجر الإلكترونية.">
-<title>مراد ضاوي | تصميم وتطوير المواقع</title>
+<meta name="description" content="مراد الضاوي، مصمم ومطور مواقع في الرياض. تصفح مشاريع المواقع والمتاجر الإلكترونية.">
+<title>مراد الضاوي | تصميم وتطوير المواقع</title>
 
+<meta name="theme-color" content="#080a0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مراد الضاوي | تصميم وتطوير المواقع">
+<meta property="og:description" content="مصمّم ومطوّر مواقع في الرياض. مواقع ومتاجر عربية وإنجليزية للمقاهي والعقارات واللياقة والتصميم الداخلي.">
+<meta property="og:image" content="img/mourad.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a0e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23f4f5f7'%3EM%3C/text%3E%3Ccircle cx='48' cy='42' r='4' fill='%23a7c5f8'/%3E%3C/svg%3E">
+<link rel="preload" href="img/mourad.webp" as="image" fetchpriority="high">
+<link rel="preload" href="fonts/thmanyahserifdisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
-<style>*{box-sizing:border-box}
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
+<style>
+@font-face{font-family:"Thmanyah Serif Display";src:url(fonts/thmanyahserifdisplay-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Display";src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
 :root{--bg:#080a0e;--fg:#f4f5f7;--muted:#b7beca;--line:#ffffff32;--wash:#171e2b;--accent:#a7c5f8;--serif:"Instrument Serif","Times New Roman",serif;--edge:5vw;color-scheme:dark;scroll-behavior:smooth}
 :root[data-theme=light]{--bg:#f8f7f4;--fg:#141922;--muted:#515967;--line:#161c2936;--accent:#315585;--wash:#d8e3f3;color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 "DM Sans","IBM Plex Sans Arabic",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 "DM Sans","Thmanyah Sans",Arial,sans-serif}
 button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button{background:none;border:none;padding:0}
 button,a,svg{transition:background-color .22s,color .22s,border-color .22s,opacity .22s}
@@ -130,6 +146,51 @@ footer{font-size:.86rem}
 :lang(ar) h1,:lang(ar) h2{letter-spacing:normal}
 @media(max-height:750px) and (min-width:1100px){h1,:lang(en) h1{font-size:min(4.5vw,9vh);margin-bottom:1.4rem}.lead,.statement{bottom:6%}.intro{margin-bottom:.65rem}.strip{top:31%}}
 @media(max-width:760px){.place{display:none}.logo{font-size:clamp(1.45rem,6.7vw,2.25rem)}}
+
+/* ---- 2026-12 refresh: Thmanyah Arabic type, touch targets, reveal ---- */
+:lang(ar) body{font-family:"Thmanyah Sans","DM Sans",Arial,sans-serif;font-size:1.04rem}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) .bio p:first-child,:lang(ar) .statement p,:lang(ar) .caption strong{font-family:"Thmanyah Serif Display","Thmanyah Sans",serif;letter-spacing:0}
+:lang(ar) h1{font-weight:700;line-height:1.18}
+:lang(ar) h1 em{font-weight:500}
+:lang(ar) h2{font-weight:700;line-height:1.2}
+:lang(ar) .statement p{font-size:clamp(1.15rem,1.6vw,2.1rem);line-height:1.55;font-weight:500}
+:lang(ar) .bio p:first-child{font-weight:500;line-height:1.5}
+:lang(ar) .caption strong{font-weight:500}
+:lang(ar) .cta,:lang(ar) nav,:lang(ar) .filters{font-weight:500}
+.round{width:44px;height:44px}
+.motion{width:44px;height:44px}
+.filters button{min-height:44px;min-width:44px;padding-inline:.15rem}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.2rem}
+#language{min-height:44px;min-width:44px}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+#copy{min-height:36px;padding:.3em 1em}
+.cta{min-height:52px;transition:background-color .22s,color .22s,transform .22s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:none}
+.frame{position:relative;box-shadow:0 0 0 1px var(--line)}
+.project:hover .frame,.project:focus-visible .frame{box-shadow:0 0 0 1px var(--accent),0 18px 50px -24px #000c}
+.frame{transition:box-shadow .3s}
+.caption small{margin-top:.2rem}
+.num{font:400 .9rem/1 "DM Sans",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums;margin-inline-end:.9rem;vertical-align:.35em}
+.caption>div{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.2rem}
+.caption>div small{flex-basis:100%}
+.visit{display:inline-flex;align-items:center;gap:.4em}
+.visit:after{content:"↗";display:inline-block;transition:transform .25s}
+[dir=rtl] .visit:after{content:"↖"}
+.project:hover .visit:after{transform:translate(2px,-2px)}
+[dir=rtl] .project:hover .visit:after{transform:translate(-2px,-2px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.6,.3,1),transform .7s cubic-bezier(.2,.6,.3,1)}
+.reveal.in{opacity:1;transform:none}
+:root[data-theme=light] .frame{box-shadow:0 0 0 1px var(--line),0 10px 30px -18px #0004}
+@media(max-width:760px){
+ .round,#theme{width:44px;height:44px}
+ .motion{width:44px;height:44px}
+ :lang(ar) h1{font-size:clamp(2.8rem,min(12vw,6.6svh),5.8rem)}
+ :lang(ar) body{font-size:1.06rem}
+ .num{font-size:.8rem}
+}
+.statement p,.sign{text-shadow:0 0 14px var(--bg),0 0 28px var(--bg),0 0 4px var(--bg)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
 <script>try{const r=document.documentElement;if(localStorage.getItem('md-lang')=='en'){r.lang='en';r.dir='ltr'} if(localStorage.getItem('md-theme')=='light') r.dataset.theme='light'}catch{}</script>
 
@@ -178,7 +239,7 @@ footer{font-size:.86rem}
 const root=document.documentElement;
 const $=s=>document.querySelector(s);
 const strings={
- ar:{page:'مراد ضاوي | تصميم وتطوير المواقع',location:'الرياض، السعودية',work:'أعمالي',about:'عنّي',contact:'تواصل معي',intro:'أهلًا، أنا مراد ضاوي',title:'مصمّم ومطوّر',subtitle:'مواقع ويب',start:'ابدأ مشروعك',quote:'«أصمّم لكل علامة موقعًا يعبّر عنها، وأجعل الخطوة التالية واضحة لزوّارها.»',projects:'معرض الأعمال',bio:'أنا مراد ضاوي، مصمّم ومطوّر مواقع في الرياض ومؤسّس BeeFitness. أحب أن يبدأ التصميم بسؤال بسيط. ماذا يريد زائر الموقع أن يفعل؟',approach:'في موقع التدريب، أرتّب الخدمات حتى يسهل اختيار المدرب. وفي موقع المقهى، أعطي الصور والمنيو الأولوية. أبدأ بتحديد هدف الزائر، ثم أصمّم الصفحات وأطوّرها وأختبرها على الجوال والكمبيوتر.',discuss:'وش فكرة مشروعك؟',email:'البريد الإلكتروني',whatsapp:'واتساب',copy:'نسخ',copied:'تم النسخ',top:'العودة للأعلى',light:'التبديل إلى الوضع الفاتح',dark:'التبديل إلى الوضع الداكن',visit:'زيارة الموقع',newtab:'يفتح في تبويب جديد',stop:'إيقاف حركة المعاينات',play:'تشغيل حركة المعاينات',all:'الكل',coffee:'المقاهي',interiors:'التصميم الداخلي',estate:'العقارات',shop:'المتاجر',fitness:'اللياقة',message:'مرحبًا مراد، حاب أتواصل معك بخصوص تصميم موقع لمشروعي.',gallery:'معاينات المواقع',lang:'English'},
+ ar:{page:'مراد الضاوي | تصميم وتطوير المواقع',location:'الرياض، السعودية',work:'أعمالي',about:'عنّي',contact:'تواصل معي',intro:'أهلًا، أنا مراد الضاوي',title:'مصمّم ومطوّر',subtitle:'مواقع ويب',start:'ابدأ مشروعك',quote:'«أصمّم لكل علامة موقعًا يعبّر عنها، وأجعل الخطوة التالية واضحة لزوّارها.»',projects:'معرض الأعمال',bio:'أنا مراد الضاوي، مصمّم ومطوّر مواقع في الرياض ومؤسّس BeeFitness. أحب أن يبدأ التصميم بسؤال بسيط. ماذا يريد زائر الموقع أن يفعل؟',approach:'في موقع التدريب، أرتّب الخدمات حتى يسهل اختيار المدرب. وفي موقع المقهى، أعطي الصور والمنيو الأولوية. أبدأ بتحديد هدف الزائر، ثم أصمّم الصفحات وأطوّرها وأختبرها على الجوال والكمبيوتر.',discuss:'وش فكرة مشروعك؟',email:'البريد الإلكتروني',whatsapp:'واتساب',copy:'نسخ',copied:'تم النسخ',top:'العودة للأعلى',light:'التبديل إلى الوضع الفاتح',dark:'التبديل إلى الوضع الداكن',visit:'زيارة الموقع',newtab:'يفتح في تبويب جديد',stop:'إيقاف حركة المعاينات',play:'تشغيل حركة المعاينات',all:'الكل',coffee:'المقاهي',interiors:'التصميم الداخلي',estate:'العقارات',shop:'المتاجر',fitness:'اللياقة',message:'مرحبًا مراد، حاب أتواصل معك بخصوص تصميم موقع لمشروعي.',gallery:'معاينات المواقع',lang:'English'},
  en:{page:'Mourad Dhaoui | Web Designer & Developer',location:'Riyadh, Saudi Arabia',work:'Work',about:'About',contact:'Contact',intro:'Hi, I’m Mourad Dhaoui',title:'Web Designer',subtitle:'& Developer',start:'Start a project',quote:'“I design websites that feel like the brands behind them and make the next step clear.”',projects:'Selected work',bio:'I’m Mourad Dhaoui, a web designer and developer based in Riyadh and the founder of BeeFitness. My first question is always the same. What does someone come to this site to do?',approach:'On a fitness website, I make it easy to find the right trainer. For a café, I put the photography and menu first. I map out that journey, design the pages, build them and test them on phones and desktops.',discuss:'What are you working on?',email:'Email',whatsapp:'WhatsApp',copy:'Copy',copied:'Copied',top:'Back to top',light:'Switch to light mode',dark:'Switch to dark mode',visit:'Visit website',newtab:'opens in a new tab',stop:'Pause previews',play:'Play previews',all:'All',coffee:'Cafés',interiors:'Interiors',estate:'Real estate',shop:'E-commerce',fitness:'Fitness',message:'Hi Mourad, I’d like to discuss a website for my project.',gallery:'Website previews',lang:'العربية'}
 };
 const urls=["https://seven-houses.pages.dev/","https://www.beefitness.com.sa/","https://www.toujourbelle.com/","https://7101a678.on-cafe-glass.pages.dev/","https://on-cafe-noir.pages.dev/","https://on-cafe.pages.dev/","https://fddtnn.github.io/aamal-showroom/","https://fddtnn.github.io/aamal-classic/","https://fddtnn.github.io/aamal-al-arab/","https://fddtnn.github.io/aamal-cinematic/"];
@@ -207,7 +268,7 @@ function link(i,style){
  a.setAttribute('aria-label',t.visit+' · '+title(i)+' ('+t.newtab+')');
  return a;
 }
-function picture(i){return '<img alt="" src="'+thumbs[i]+'" draggable="false">'}
+function picture(i,lazy){return '<img alt="" src="'+thumbs[i]+'" width="1265" height="712" decoding="async"'+(lazy?' loading="lazy"':'')+' draggable="false">'}
 const filters=['all','estate','fitness','shop','coffee','interiors'];
 function filterGrid(){
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===category));
@@ -228,7 +289,7 @@ function render(){
  t=strings[lang]; root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';document.title=t.page;
  document.querySelectorAll('[data-k]').forEach(el=>el.textContent=t[el.dataset.k]);
  $('#language').textContent=t.lang;$('#language').lang=lang==='ar'?'en':'ar';
- $('.person img').alt=lang==='ar'?'مراد ضاوي':'Mourad Dhaoui';
+ $('.person img').alt=lang==='ar'?'مراد الضاوي':'Mourad Dhaoui';
  $('.sign').setAttribute('aria-hidden','true');
  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/966566355615?text='+encodeURIComponent(t.message));
  $('#copy').textContent=t.copy;
@@ -237,11 +298,12 @@ function render(){
   const b=document.createElement('button');b.textContent=t[cat];b.dataset.cat=cat;
   b.onclick=()=>{category=cat;filterGrid()};return b;
  }));
- $('.projects').replaceChildren(...[0,1,2,5,4,3,9,6,7,8].map(i=>{
+ $('.projects').replaceChildren(...[0,1,2,5,4,3,9,6,7,8].map((i,n)=>{
   const a=link(i,'project');
-  a.innerHTML='<div class="frame">'+picture(i)+'</div><div class="caption"><div><strong>'+title(i)+'</strong><small>'+t[items[i][2]]+'</small></div><span class="visit">'+t.visit+'</span></div>';
+  a.innerHTML='<div class="frame">'+picture(i,true)+'</div><div class="caption"><div><span class="num" aria-hidden="true">'+String(n+1).padStart(2,'0')+'</span><strong>'+title(i)+'</strong><small>'+t[items[i][2]]+'</small></div><span class="visit">'+t.visit+'</span></div>';
   return a;
  }));
+ reveal();
  filterGrid();
  strip.setAttribute('aria-label',t.gallery);strip.setAttribute('role','group');
  strip.replaceChildren(...[8,2,4,0,7,3,9,1,6,5].map(i=>{
@@ -250,6 +312,12 @@ function render(){
    return a;
  }));
  layout();
+}
+let revealObs;
+function reveal(){
+ if(!('IntersectionObserver' in window)||motionPref.matches)return;
+ revealObs=revealObs||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.project,.block h2,.bio,.channels').forEach(el=>{if(!el.classList.contains('in')){el.classList.add('reveal');revealObs.observe(el)}});
 }
 let step,cardW,width;
 function layout(){
