@@ -189,6 +189,24 @@ nav a,footer a{display:inline-flex;align-items:center;min-height:44px;padding-in
  :lang(ar) body{font-size:1.06rem}
  .num{font-size:.8rem}
 }
+/* ---- Blueprint reveal (cursor brush), Kairo-style porcelain palette ---- */
+#craft{--paper:#f5f3ee;--cobalt:#2b55c8;--ink:#121318}
+.paper{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(22px,3.4vw,56px);position:relative;overflow:hidden;isolation:isolate}
+.paper:before{content:"";position:absolute;inset:-20% -10% auto auto;width:62%;aspect-ratio:1;z-index:-1;background:radial-gradient(closest-side,#2b55c833,#2b55c80f 55%,transparent);filter:blur(10px)}
+.paper-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:clamp(18px,2.6vw,40px)}
+.paper h2{color:var(--ink);font-size:clamp(2.2rem,4.2vw,5.4rem);line-height:1.1}
+.paper h2 em{font-style:normal;color:var(--cobalt)}
+:lang(en) .paper h2{font:400 clamp(2.6rem,5vw,6.4rem)/.98 var(--serif);letter-spacing:-.035em}
+:lang(en) .paper h2 em{font-style:italic}
+.paper-head p{max-width:30ch;color:#4a4d57;font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.7}
+.reveal-stage{position:relative;aspect-ratio:1265/712;border-radius:12px;overflow:hidden;background:#e9e5dc;cursor:crosshair;touch-action:pan-y;box-shadow:0 30px 60px -36px #1e2a5a88,0 0 0 1px #12131814}
+.reveal-stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;inset-inline-start:18px;bottom:16px;display:inline-flex;align-items:center;gap:.6em;background:#f5f3eee6;color:var(--ink);padding:.5em .95em;border-radius:99px;font-size:.88rem;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(6px)}
+.hint i{width:9px;height:9px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 0 #2b55c866;animation:ping 1.8s infinite}
+.reveal-stage.touched .hint{opacity:0}
+.paper-foot{display:flex;justify-content:space-between;margin-top:14px;font-size:.78rem;letter-spacing:.16em;color:#6a6d78;text-transform:uppercase}
+@keyframes ping{70%{box-shadow:0 0 0 10px #2b55c800}100%{box-shadow:0 0 0 0 #2b55c800}}
+@media(max-width:760px){.paper{border-radius:14px}.paper-foot span+span{display:none}.hint{font-size:.8rem;inset-inline-start:10px;bottom:10px}}
 .statement p,.sign{text-shadow:0 0 14px var(--bg),0 0 28px var(--bg),0 0 4px var(--bg)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
@@ -227,6 +245,16 @@ nav a,footer a{display:inline-flex;align-items:center;min-height:44px;padding-in
 </section>
 <section id="about" class="block"><h2 data-k="about"></h2>
 <div class="bio"><p data-k="bio"></p><p data-k="approach"></p></div></section>
+<section id="craft" class="block" aria-labelledby="craft-title">
+<div class="paper">
+<div class="paper-head"><h2 id="craft-title"><span data-k="craftA"></span> <em data-k="craftB"></em></h2><p data-k="craftNote"></p></div>
+<div class="reveal-stage" id="stage">
+<canvas id="reveal" role="img"></canvas>
+<span class="hint" aria-hidden="true"><i></i><span data-k="craftHint"></span></span>
+</div>
+<div class="paper-foot" dir="ltr"><span>Seven Houses</span><span>DESIGN · BUILD · TEST</span></div>
+</div>
+</section>
 <section id="contact" class="block">
 <h2 data-k="discuss"></h2>
 <div class="channels"><a class="wa" href="https://wa.me/966566355615" target="_blank" rel="noopener noreferrer"><small data-k="whatsapp"></small><bdi>+966 56 635 5615</bdi></a>
@@ -239,8 +267,8 @@ nav a,footer a{display:inline-flex;align-items:center;min-height:44px;padding-in
 const root=document.documentElement;
 const $=s=>document.querySelector(s);
 const strings={
- ar:{page:'مراد الضاوي | تصميم وتطوير المواقع',location:'الرياض، السعودية',work:'أعمالي',about:'عنّي',contact:'تواصل معي',intro:'أهلًا، أنا مراد الضاوي',title:'مصمّم ومطوّر',subtitle:'مواقع ويب',start:'ابدأ مشروعك',quote:'«أصمّم لكل علامة موقعًا يعبّر عنها، وأجعل الخطوة التالية واضحة لزوّارها.»',projects:'معرض الأعمال',bio:'أنا مراد الضاوي، مصمّم ومطوّر مواقع في الرياض ومؤسّس BeeFitness. أحب أن يبدأ التصميم بسؤال بسيط. ماذا يريد زائر الموقع أن يفعل؟',approach:'في موقع التدريب، أرتّب الخدمات حتى يسهل اختيار المدرب. وفي موقع المقهى، أعطي الصور والمنيو الأولوية. أبدأ بتحديد هدف الزائر، ثم أصمّم الصفحات وأطوّرها وأختبرها على الجوال والكمبيوتر.',discuss:'وش فكرة مشروعك؟',email:'البريد الإلكتروني',whatsapp:'واتساب',copy:'نسخ',copied:'تم النسخ',top:'العودة للأعلى',light:'التبديل إلى الوضع الفاتح',dark:'التبديل إلى الوضع الداكن',visit:'زيارة الموقع',newtab:'يفتح في تبويب جديد',stop:'إيقاف حركة المعاينات',play:'تشغيل حركة المعاينات',all:'الكل',coffee:'المقاهي',interiors:'التصميم الداخلي',estate:'العقارات',shop:'المتاجر',fitness:'اللياقة',message:'مرحبًا مراد، حاب أتواصل معك بخصوص تصميم موقع لمشروعي.',gallery:'معاينات المواقع',lang:'English'},
- en:{page:'Mourad Dhaoui | Web Designer & Developer',location:'Riyadh, Saudi Arabia',work:'Work',about:'About',contact:'Contact',intro:'Hi, I’m Mourad Dhaoui',title:'Web Designer',subtitle:'& Developer',start:'Start a project',quote:'“I design websites that feel like the brands behind them and make the next step clear.”',projects:'Selected work',bio:'I’m Mourad Dhaoui, a web designer and developer based in Riyadh and the founder of BeeFitness. My first question is always the same. What does someone come to this site to do?',approach:'On a fitness website, I make it easy to find the right trainer. For a café, I put the photography and menu first. I map out that journey, design the pages, build them and test them on phones and desktops.',discuss:'What are you working on?',email:'Email',whatsapp:'WhatsApp',copy:'Copy',copied:'Copied',top:'Back to top',light:'Switch to light mode',dark:'Switch to dark mode',visit:'Visit website',newtab:'opens in a new tab',stop:'Pause previews',play:'Play previews',all:'All',coffee:'Cafés',interiors:'Interiors',estate:'Real estate',shop:'E-commerce',fitness:'Fitness',message:'Hi Mourad, I’d like to discuss a website for my project.',gallery:'Website previews',lang:'العربية'}
+ ar:{page:'مراد الضاوي | تصميم وتطوير المواقع',location:'الرياض، السعودية',work:'أعمالي',about:'عنّي',contact:'تواصل معي',intro:'أهلًا، أنا مراد الضاوي',title:'مصمّم ومطوّر',subtitle:'مواقع ويب',start:'ابدأ مشروعك',quote:'«أصمّم لكل علامة موقعًا يعبّر عنها، وأجعل الخطوة التالية واضحة لزوّارها.»',projects:'معرض الأعمال',bio:'أنا مراد الضاوي، مصمّم ومطوّر مواقع في الرياض ومؤسّس BeeFitness. أحب أن يبدأ التصميم بسؤال بسيط. ماذا يريد زائر الموقع أن يفعل؟',approach:'في موقع التدريب، أرتّب الخدمات حتى يسهل اختيار المدرب. وفي موقع المقهى، أعطي الصور والمنيو الأولوية. أبدأ بتحديد هدف الزائر، ثم أصمّم الصفحات وأطوّرها وأختبرها على الجوال والكمبيوتر.',discuss:'وش فكرة مشروعك؟',email:'البريد الإلكتروني',whatsapp:'واتساب',copy:'نسخ',copied:'تم النسخ',top:'العودة للأعلى',light:'التبديل إلى الوضع الفاتح',dark:'التبديل إلى الوضع الداكن',visit:'زيارة الموقع',newtab:'يفتح في تبويب جديد',stop:'إيقاف حركة المعاينات',play:'تشغيل حركة المعاينات',all:'الكل',coffee:'المقاهي',interiors:'التصميم الداخلي',estate:'العقارات',shop:'المتاجر',fitness:'اللياقة',message:'مرحبًا مراد، حاب أتواصل معك بخصوص تصميم موقع لمشروعي.',gallery:'معاينات المواقع',craftA:'خلف كل موقع',craftB:'مخطّط',craftNote:'حرّك المؤشر فوق الصورة وشوف المخطط اللي بدأ منه موقع سبعة منازل قبل الألوان والصور.',craftHint:'حرّك المؤشر',revealAlt:'لقطة من موقع سبعة منازل، ويظهر مخططه الأزرق تحت المؤشر',lang:'English'},
+ en:{page:'Mourad Dhaoui | Web Designer & Developer',location:'Riyadh, Saudi Arabia',work:'Work',about:'About',contact:'Contact',intro:'Hi, I’m Mourad Dhaoui',title:'Web Designer',subtitle:'& Developer',start:'Start a project',quote:'“I design websites that feel like the brands behind them and make the next step clear.”',projects:'Selected work',bio:'I’m Mourad Dhaoui, a web designer and developer based in Riyadh and the founder of BeeFitness. My first question is always the same. What does someone come to this site to do?',approach:'On a fitness website, I make it easy to find the right trainer. For a café, I put the photography and menu first. I map out that journey, design the pages, build them and test them on phones and desktops.',discuss:'What are you working on?',email:'Email',whatsapp:'WhatsApp',copy:'Copy',copied:'Copied',top:'Back to top',light:'Switch to light mode',dark:'Switch to dark mode',visit:'Visit website',newtab:'opens in a new tab',stop:'Pause previews',play:'Play previews',all:'All',coffee:'Cafés',interiors:'Interiors',estate:'Real estate',shop:'E-commerce',fitness:'Fitness',message:'Hi Mourad, I’d like to discuss a website for my project.',gallery:'Website previews',craftA:'Every site starts as a',craftB:'blueprint',craftNote:'Move your cursor over the image to see the plan behind Seven Houses, before the colour and photography went in.',craftHint:'Move your cursor',revealAlt:'Screenshot of the Seven Houses website, with its blue blueprint showing under the cursor',lang:'العربية'}
 };
 const urls=["https://seven-houses.pages.dev/","https://www.beefitness.com.sa/","https://www.toujourbelle.com/","https://7101a678.on-cafe-glass.pages.dev/","https://on-cafe-noir.pages.dev/","https://on-cafe.pages.dev/","https://fddtnn.github.io/aamal-showroom/","https://fddtnn.github.io/aamal-classic/","https://fddtnn.github.io/aamal-al-arab/","https://fddtnn.github.io/aamal-cinematic/"];
 const items=[
@@ -293,6 +321,7 @@ function render(){
  $('.sign').setAttribute('aria-hidden','true');
  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/966566355615?text='+encodeURIComponent(t.message));
  $('#copy').textContent=t.copy;
+ $('#reveal')?.setAttribute('aria-label',t.revealAlt);
  themeLabel();motionLabel();
  $('.filters').replaceChildren(...filters.map(cat=>{
   const b=document.createElement('button');b.textContent=t[cat];b.dataset.cat=cat;
@@ -373,4 +402,67 @@ clock();setInterval(clock,15000);
 render();
 addEventListener('resize',layout);
 new IntersectionObserver(entries=>{active=entries[0].isIntersecting;updateLoop()}).observe($('.hero'));
+
+/* Blueprint reveal: the finished site on top, its blueprint painted in under the cursor, the trail fading like ink */
+(()=>{
+ const stage=$('#stage'),cv=$('#reveal');if(!stage||!cv)return;
+ const ctx=cv.getContext('2d'),mask=document.createElement('canvas'),mctx=mask.getContext('2d'),work=document.createElement('canvas'),wctx=work.getContext('2d');
+ const img=new Image();img.decoding='async';img.src='img/seven-houses.webp';
+ let base,blue,W=0,H=0,R=0,last=null,ghostT=0,lastInput=-1e9,visible=false,raf2=0,ready=false;
+ const reduce=()=>motionPref.matches;
+ function blueprint(src){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.drawImage(src,0,0,W,H);const d=x.getImageData(0,0,W,H),p=d.data,g=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++)g[i]=p[i*4]*.299+p[i*4+1]*.587+p[i*4+2]*.114;
+  const o=x.createImageData(W,H),q=o.data,P=[245,243,238],C=[43,85,200],step=Math.max(16,Math.round(W/48));
+  for(let y=0;y<H;y++)for(let X=0;X<W;X++){
+   const i=y*W+X;let m=0;
+   if(X>0&&y>0&&X<W-1&&y<H-1){
+    const gx=-g[i-W-1]-2*g[i-1]-g[i+W-1]+g[i-W+1]+2*g[i+1]+g[i+W+1];
+    const gy=-g[i-W-1]-2*g[i-W]-g[i-W+1]+g[i+W-1]+2*g[i+W]+g[i+W+1];
+    m=Math.min(1,Math.pow(Math.hypot(gx,gy)/110,.8));
+   }
+   const grid=(X%step===0||y%step===0)?.16:((X%(step/4|0)===0||y%(step/4|0)===0)?.05:0),wash=Math.pow(1-g[i]/255,1.4)*.42,a=Math.min(1,Math.max(m,grid,wash)+m*.1);
+   q[i*4]=P[0]+(C[0]-P[0])*a;q[i*4+1]=P[1]+(C[1]-P[1])*a;q[i*4+2]=P[2]+(C[2]-P[2])*a;q[i*4+3]=255;
+  }
+  x.putImageData(o,0,0);return c;
+ }
+ function size(){
+  const r=stage.getBoundingClientRect();if(!r.width)return;
+  const dpr=Math.min(devicePixelRatio||1,2);W=Math.round(Math.min(r.width*dpr,1600));H=Math.round(W*712/1265);
+  for(const c of [cv,mask,work]){c.width=W;c.height=H}
+  R=W*.115;base=img;blue=blueprint(img);ready=true;
+  if(reduce()){const gr=mctx.createLinearGradient(0,0,W,0),rtl=root.dir==='rtl';gr.addColorStop(rtl?1:0,'#000');gr.addColorStop(.42,'#000');gr.addColorStop(.58,'#0000');gr.addColorStop(rtl?0:1,'#0000');mctx.fillStyle=gr;mctx.fillRect(0,0,W,H)}
+  draw2();
+ }
+ function dab(x,y,s=1){const gr=mctx.createRadialGradient(x,y,0,x,y,R*s);gr.addColorStop(0,'rgba(0,0,0,.9)');gr.addColorStop(.55,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');mctx.fillStyle=gr;mctx.beginPath();mctx.arc(x,y,R*s,0,7);mctx.fill()}
+ function stroke(x,y){
+  if(last){const dx=x-last.x,dy=y-last.y,n=Math.ceil(Math.hypot(dx,dy)/(R*.22));for(let k=1;k<=n;k++)dab(last.x+dx*k/n,last.y+dy*k/n)}else dab(x,y);
+  last={x,y};
+ }
+ function draw2(){
+  if(!ready)return;
+  ctx.globalCompositeOperation='source-over';ctx.drawImage(base,0,0,W,H);
+  wctx.globalCompositeOperation='source-over';wctx.clearRect(0,0,W,H);wctx.drawImage(blue,0,0);
+  wctx.globalCompositeOperation='destination-in';wctx.drawImage(mask,0,0);
+  ctx.drawImage(work,0,0);
+ }
+ function frame(now){
+  raf2=0;if(!visible||!ready)return;
+  if(!reduce()){
+   mctx.globalCompositeOperation='destination-out';mctx.fillStyle='rgba(0,0,0,.045)';mctx.fillRect(0,0,W,H);mctx.globalCompositeOperation='source-over';
+   if(now-lastInput>2600){ghostT+=.0065;const gx=W*(.5+.36*Math.sin(ghostT*1.7)),gy=H*(.5+.3*Math.sin(ghostT*2.3+.6));stroke(gx,gy)}
+  }
+  draw2();raf2=requestAnimationFrame(frame);
+ }
+ const kick=()=>{if(!raf2&&visible)raf2=requestAnimationFrame(frame)};
+ function point(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+ stage.addEventListener('pointermove',e=>{if(!ready)return;if(performance.now()-lastInput>2600)last=null;lastInput=performance.now();stage.classList.add('touched');const p=point(e);stroke(p.x,p.y);if(reduce())draw2();kick()});
+ stage.addEventListener('pointerleave',()=>{last=null});
+ stage.addEventListener('pointerdown',e=>{lastInput=performance.now();last=null;const p=point(e);stroke(p.x,p.y);kick()});
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()},{rootMargin:'100px'}).observe(stage);
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(img.complete)size()},150)});
+ img.onload=size;if(img.complete&&img.naturalWidth)size();
+ motionPref.addEventListener?.('change',()=>{mctx.clearRect(0,0,W,H);size();kick()});
+})();
 </script></body></html>
