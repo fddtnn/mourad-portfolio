@@ -381,7 +381,7 @@ new IntersectionObserver(entries=>{active=entries[0].isIntersecting;updateLoop()
  const hero=$('.hero'),cv=$('.dragon');if(!hero||!cv)return;
  const ctx=cv.getContext('2d'),mask=document.createElement('canvas'),mctx=mask.getContext('2d'),work=document.createElement('canvas'),wctx=work.getContext('2d');
  const load=src=>new Promise(res=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
- const SETS={dark:{a:'img/dragon-dark-plain-cut.webp',b:'img/dragon-dark-blue-cut.webp',cx:.72,bg:'#05090e'},light:{a:'img/dragon-plain-cut.webp',b:'img/dragon-blue-cut.webp',cx:.78,bg:'#f1eee3'}};
+ const SETS={dark:{a:'img/dragon-dark-plain-cut.webp',b:'img/dragon-dark-blue-cut.webp',cx:.72,bg:'#05090e'},light:{a:'img/dragon-light-plain-cut.webp',b:'img/dragon-light-blue-cut.webp',cx:.72,bg:'#f1eee3'}};
  const cache={};let set,W=0,H=0,R=0,last=null,ghostT=0,lastInput=-1e9,visible=true,raf2=0,geo=null;
  const getSet=async k=>cache[k]||(cache[k]=Promise.all([load(SETS[k].a),load(SETS[k].b)]));
  function geometry(){
