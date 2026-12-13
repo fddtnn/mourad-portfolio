@@ -2,13 +2,13 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="مراد الضاوي، مصمم ومطور مواقع ويب وتطبيقات وبرمجيات في الرياض. تصفح مشاريع المواقع والمتاجر الإلكترونية.">
+<meta name="description" content="مراد الضاوي، مصمم ومطور مواقع ويب، تطبيقات وبرمجيات في الرياض. تصفح مشاريع المواقع والمتاجر الإلكترونية.">
 <title>مراد الضاوي | تصميم وتطوير المواقع والتطبيقات والبرمجة</title>
 
 <meta name="theme-color" content="#080a0e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="مراد الضاوي | تصميم وتطوير المواقع والتطبيقات والبرمجة">
-<meta property="og:description" content="مصمّم ومطوّر مواقع ويب وتطبيقات وبرمجيات في الرياض. مواقع ومتاجر عربية وإنجليزية للمقاهي والعقارات واللياقة والتصميم الداخلي.">
+<meta property="og:description" content="مصمّم ومطوّر مواقع ويب، تطبيقات وبرمجيات في الرياض. مواقع ومتاجر عربية وإنجليزية للمقاهي والعقارات واللياقة والتصميم الداخلي.">
 <meta property="og:image" content="img/mourad.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a0e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23f4f5f7'%3EM%3C/text%3E%3Ccircle cx='48' cy='42' r='4' fill='%23a7c5f8'/%3E%3C/svg%3E">
@@ -49,7 +49,12 @@ nav a:hover,footer a:hover,.channels a:hover,#language:hover{color:var(--accent)
 .round{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%}
 .round:hover{color:var(--bg);background:var(--fg)}
 #language{font-size:.95rem;min-height:42px}
-.dragon{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.2s ease}
+.strip{position:absolute;top:31%;width:100%;height:0;z-index:0;animation:appear .9s ease-out}
+.tile{position:absolute;display:block;left:50%;top:0;aspect-ratio:1.78;will-change:transform}
+.tile .shot{display:block;position:absolute;inset:0;overflow:hidden;border-radius:7px;transition:transform .36s,box-shadow .36s;box-shadow:0 3px 16px #0002}
+.tile:hover .shot,.tile:focus-visible .shot{transform:scale(1.05);box-shadow:0 0 0 2px var(--accent)}
+.tile .label{display:none}
+.dragon{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .dragon.on{opacity:1}
 .frame img{display:block;width:101.5%;max-width:none;height:100%;object-fit:cover;object-position:left center}
 .person{position:absolute;z-index:2;bottom:0;left:50%;height:min(87%,57vw);aspect-ratio:1/1;transform:translateX(-50%);pointer-events:none;animation:portrait 1s cubic-bezier(.22,.74,.21,1)}
@@ -111,6 +116,7 @@ header{justify-content:space-between;padding-top:22px;row-gap:1.2rem;flex-wrap:w
 .settings{order:2;gap:1rem}
 nav{order:3;margin:0;width:100%;justify-content:center;gap:2rem;font-size:.98rem}
 #theme{height:38px;width:38px}
+.strip{top:31%}
 
 .person{width:min(110vw,62svh);height:auto;top:19%;bottom:auto}
 .person:after{background:linear-gradient(transparent 56%,var(--bg) 98%)}
@@ -119,7 +125,7 @@ nav{order:3;margin:0;width:100%;justify-content:center;gap:2rem;font-size:.98rem
 .intro{justify-content:center;font-size:1rem;margin-bottom:.45rem}
 .intro i{display:none}
 h1,:lang(en) h1{font-size:clamp(2.7rem,min(11.5vw,6.4svh),5.8rem);margin-bottom:1.5rem}
-:lang(en) h1{font-size:clamp(3rem,min(14vw,7.4svh),6.3rem)}
+:lang(en) h1{font-size:clamp(2.4rem,min(11vw,5.8svh),5rem)}
 .statement{display:none}
 .motion{top:42%;width:36px;height:36px;background:var(--bg)}
 .projects{grid-template-columns:1fr;gap:2.5rem;margin-top:2rem}
@@ -180,7 +186,7 @@ nav a,footer a{display:inline-flex;align-items:center;min-height:44px;padding-in
 @media(max-width:760px){
  .round,#theme{width:44px;height:44px}
  .motion{width:44px;height:44px}
- :lang(ar) h1{font-size:clamp(2.8rem,min(12vw,6.6svh),5.8rem)}
+ :lang(ar) h1{font-size:clamp(2rem,min(9vw,4.9svh),4.4rem)}
  :lang(ar) body{font-size:1.06rem}
  .num{font-size:.8rem}
 }
@@ -208,6 +214,7 @@ h1 .tail:lang(en){display:inline-block;font-size:.27em;letter-spacing:.04em;text
 <nav><a href="#work" data-k="work"></a><a href="#about" data-k="about"></a><a href="#contact" data-k="contact"></a></nav>
 <div class="settings"><button id="language" type="button"></button><button class="round" id="theme" type="button"><svg><use href="#sun"/></svg></button></div>
 </header>
+<div class="strip" dir="ltr"></div>
 <canvas class="dragon" aria-hidden="true"></canvas>
 <div class="person"><img src="img/mourad.webp" alt="Mourad Dhaoui" fetchpriority="high"></div>
 <div class="lead">
@@ -235,7 +242,7 @@ h1 .tail:lang(en){display:inline-block;font-size:.27em;letter-spacing:.04em;text
 const root=document.documentElement;
 const $=s=>document.querySelector(s);
 const strings={
- ar:{page:'مراد الضاوي | تصميم وتطوير المواقع والتطبيقات والبرمجة',location:'الرياض، السعودية',work:'أعمالي',about:'عنّي',contact:'تواصل معي',intro:'أهلًا، أنا مراد الضاوي',title:'مصمّم ومطوّر',subtitle:'مواقع ويب',subtitle2:'وتطبيقات وبرمجة',start:'ابدأ مشروعك',quote:'«أصمّم لكل علامة موقعًا يعبّر عنها، وأجعل الخطوة التالية واضحة لزوّارها.»',projects:'معرض الأعمال',bio:'أنا مراد الضاوي، مصمّم ومطوّر مواقع ويب وتطبيقات وبرمجيات في الرياض. أحب أن يبدأ التصميم بسؤال بسيط. ماذا يريد زائر الموقع أن يفعل؟',approach:'في موقع التدريب، أرتّب الخدمات حتى يسهل اختيار المدرب. وفي موقع المقهى، أعطي الصور والمنيو الأولوية. أبدأ بتحديد هدف الزائر، ثم أصمّم الصفحات وأطوّرها وأختبرها على الجوال والكمبيوتر.',discuss:'وش فكرة مشروعك؟',email:'البريد الإلكتروني',whatsapp:'واتساب',copy:'نسخ',copied:'تم النسخ',top:'العودة للأعلى',light:'التبديل إلى الوضع الفاتح',dark:'التبديل إلى الوضع الداكن',visit:'زيارة الموقع',newtab:'يفتح في تبويب جديد',stop:'إيقاف حركة المعاينات',play:'تشغيل حركة المعاينات',all:'الكل',coffee:'المقاهي',interiors:'التصميم الداخلي',estate:'العقارات',shop:'المتاجر',fitness:'اللياقة',message:'مرحبًا مراد، حاب أتواصل معك بخصوص تصميم موقع لمشروعي.',gallery:'معاينات المواقع',lang:'English'},
+ ar:{page:'مراد الضاوي | تصميم وتطوير المواقع والتطبيقات والبرمجة',location:'الرياض، السعودية',work:'أعمالي',about:'عنّي',contact:'تواصل معي',intro:'أهلًا، أنا مراد الضاوي',title:'مصمّم ومطوّر',subtitle:'مواقع ويب',subtitle2:'تطبيقات وبرمجة',start:'ابدأ مشروعك',quote:'«أصمّم لكل علامة موقعًا يعبّر عنها، وأجعل الخطوة التالية واضحة لزوّارها.»',projects:'معرض الأعمال',bio:'أنا مراد الضاوي، مصمّم ومطوّر مواقع ويب، تطبيقات وبرمجيات في الرياض. أحب أن يبدأ التصميم بسؤال بسيط. ماذا يريد زائر الموقع أن يفعل؟',approach:'في موقع التدريب، أرتّب الخدمات حتى يسهل اختيار المدرب. وفي موقع المقهى، أعطي الصور والمنيو الأولوية. أبدأ بتحديد هدف الزائر، ثم أصمّم الصفحات وأطوّرها وأختبرها على الجوال والكمبيوتر.',discuss:'وش فكرة مشروعك؟',email:'البريد الإلكتروني',whatsapp:'واتساب',copy:'نسخ',copied:'تم النسخ',top:'العودة للأعلى',light:'التبديل إلى الوضع الفاتح',dark:'التبديل إلى الوضع الداكن',visit:'زيارة الموقع',newtab:'يفتح في تبويب جديد',stop:'إيقاف حركة المعاينات',play:'تشغيل حركة المعاينات',all:'الكل',coffee:'المقاهي',interiors:'التصميم الداخلي',estate:'العقارات',shop:'المتاجر',fitness:'اللياقة',message:'مرحبًا مراد، حاب أتواصل معك بخصوص تصميم موقع لمشروعي.',gallery:'معاينات المواقع',lang:'English'},
  en:{page:'Mourad Dhaoui | Websites, Apps & Software',location:'Riyadh, Saudi Arabia',work:'Work',about:'About',contact:'Contact',intro:'Hi, I’m Mourad Dhaoui',title:'Designer',subtitle:'& Developer',subtitle2:'Websites · Apps · Software',start:'Start a project',quote:'“I design websites that feel like the brands behind them and make the next step clear.”',projects:'Selected work',bio:'I’m Mourad Dhaoui, a designer and developer of websites, apps and software based in Riyadh. My first question is always the same. What does someone come to this site to do?',approach:'On a fitness website, I make it easy to find the right trainer. For a café, I put the photography and menu first. I map out that journey, design the pages, build them and test them on phones and desktops.',discuss:'What are you working on?',email:'Email',whatsapp:'WhatsApp',copy:'Copy',copied:'Copied',top:'Back to top',light:'Switch to light mode',dark:'Switch to dark mode',visit:'Visit website',newtab:'opens in a new tab',stop:'Pause previews',play:'Play previews',all:'All',coffee:'Cafés',interiors:'Interiors',estate:'Real estate',shop:'E-commerce',fitness:'Fitness',message:'Hi Mourad, I’d like to discuss a website for my project.',gallery:'Website previews',lang:'العربية'}
 };
 const urls=["https://seven-houses.pages.dev/","https://www.beefitness.com.sa/","https://www.toujourbelle.com/","https://7101a678.on-cafe-glass.pages.dev/","https://on-cafe-noir.pages.dev/","https://on-cafe.pages.dev/","https://fddtnn.github.io/aamal-showroom/","https://fddtnn.github.io/aamal-classic/","https://fddtnn.github.io/aamal-al-arab/","https://fddtnn.github.io/aamal-cinematic/"];
@@ -253,7 +260,8 @@ const items=[
 ];
 let lang=root.lang,category='all',t=strings[lang];
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=motionPref.matches;
+let paused=motionPref.matches,hover=false,active=true,offset=0,prev=0;
+const strip=$('.strip');
 const mobile=matchMedia('(max-width:760px),(max-aspect-ratio:10/11)');
 const save=(key,value)=>{try{localStorage.setItem('md-'+key,value)}catch{}};
 const title=i=>items[i][lang==='ar'?0:1];
@@ -300,17 +308,57 @@ function render(){
  }));
  reveal();
  filterGrid();
+ strip.setAttribute('aria-label',t.gallery);strip.setAttribute('role','group');
+ strip.replaceChildren(...[8,2,4,0,7,3,9,1,6,5].map(i=>{
+   const a=link(i,'tile');a.tabIndex=-1;
+   a.innerHTML='<span class="shot">'+picture(i)+'</span>';
+   return a;
+ }));
+ layout();
  window.dragonSync&&dragonSync();
 }
+let step,cardW,width;
+function layout(){
+ width=strip.clientWidth;
+ cardW=mobile.matches?Math.min(width*.41,innerHeight*.24):Math.min(width*.205,$('.hero').clientHeight*.42);
+ step=cardW*1.035;
+ for(const tile of strip.children)tile.style.width=cardW+'px';
+ draw();
+}
+function draw(){
+ const n=items.length;
+ for(let i=0;i<n;i++){
+  const tile=strip.children[i];
+  const v=(i+offset+1.5+n)%n-n/2;
+  const x=step*v, k=x/(width/2), abs=Math.abs(k);
+  const visible=Math.abs(x)<width*.5+cardW*.7;
+  tile.style.visibility=visible?'visible':'hidden';
+  if(!visible)continue;
+  const scale=.83+.18*abs;
+  tile.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+(-.05*cardW*k*k)+'px,0) perspective('+(cardW*1.7)+'px) rotateY('+(-23*k)+'deg) scale('+scale+')';
+ }
+}
+function tick(now){
+ const dt=Math.min(60,now-prev);prev=now;
+ if(active&&!paused&&!hover&&!document.hidden){offset=(offset+dt/5200)%items.length;draw()}
+ if(active&&!paused&&!hover)raf=requestAnimationFrame(tick);
+}
+let raf=0;
+function updateLoop(){
+ cancelAnimationFrame(raf);prev=performance.now();
+ if(active&&!paused&&!hover)raf=requestAnimationFrame(tick)
+}
+strip.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest('.tile')){hover=true;updateLoop()}});
+strip.addEventListener('pointerout',e=>{if(!strip.contains(e.relatedTarget)){hover=false;updateLoop()}});
 let revealObs;
 function reveal(){
  if(!('IntersectionObserver' in window)||motionPref.matches)return;
  revealObs=revealObs||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.project,.block h2,.bio,.channels').forEach(el=>{if(!el.classList.contains('in')){el.classList.add('reveal');revealObs.observe(el)}});
 }
-$('#motion').onclick=()=>{paused=!paused;motionLabel()};
-motionPref.onchange=e=>{paused=e.matches;motionLabel()};
-$('#language').onclick=()=>{lang=lang==='ar'?'en':'ar';save('lang',lang);render()};
+$('#motion').onclick=()=>{paused=!paused;motionLabel();updateLoop()};
+motionPref.onchange=e=>{paused=e.matches;motionLabel();updateLoop()};
+$('#language').onclick=()=>{lang=lang==='ar'?'en':'ar';save('lang',lang);hover=false;render();updateLoop()};
 $('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';save('theme',root.dataset.theme);themeLabel();window.dragonSync&&dragonSync()};
 let copiedTimer;
 $('#copy').onclick=async()=>{
@@ -325,13 +373,15 @@ $('#copy').onclick=async()=>{
 function clock(){$('time').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit'}).format(new Date())}
 clock();setInterval(clock,15000);
 render();
+addEventListener('resize',layout);
+new IntersectionObserver(entries=>{active=entries[0].isIntersecting;updateLoop()}).observe($('.hero'));
 
 /* Hero dragon: plain porcelain on top, the blue-painted twin brushed in under the cursor; the trail fades like ink */
 (()=>{
  const hero=$('.hero'),cv=$('.dragon');if(!hero||!cv)return;
  const ctx=cv.getContext('2d'),mask=document.createElement('canvas'),mctx=mask.getContext('2d'),work=document.createElement('canvas'),wctx=work.getContext('2d');
  const load=src=>new Promise(res=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
- const SETS={dark:{a:'img/dragon-dark-plain.webp',b:'img/dragon-dark-blue.webp',cx:.72,bg:'#05090e'},light:{a:'img/dragon-plain.webp',b:'img/dragon-blue.webp',cx:.78,bg:'#f1eee3'}};
+ const SETS={dark:{a:'img/dragon-dark-plain-cut.webp',b:'img/dragon-dark-blue-cut.webp',cx:.72,bg:'#05090e'},light:{a:'img/dragon-plain-cut.webp',b:'img/dragon-blue-cut.webp',cx:.78,bg:'#f1eee3'}};
  const cache={};let set,W=0,H=0,R=0,last=null,ghostT=0,lastInput=-1e9,visible=true,raf2=0,geo=null;
  const getSet=async k=>cache[k]||(cache[k]=Promise.all([load(SETS[k].a),load(SETS[k].b)]));
  function geometry(){
@@ -342,14 +392,10 @@ render();
   return {s,rtl,m,dw,dh,dx:target-cx*dw,dy:m?H*.08:H-dh};
  }
  function paint(c,img){
-  const {s,rtl,dw,dh,dx,dy}=geo;
-  c.save();c.fillStyle=s.bg;c.fillRect(0,0,W,H);
+  const {rtl,dw,dh,dx,dy}=geo;
+  c.clearRect(0,0,W,H);c.save();
   if(rtl){c.translate(W,0);c.scale(-1,1);c.drawImage(img,W-dx-dw,dy,dw,dh)}else c.drawImage(img,dx,dy,dw,dh);
   c.restore();
-  const f=dw*.14;for(const [x0,dir] of [[dx,1],[dx+dw,-1]]){const g=c.createLinearGradient(x0,0,x0+dir*f,0);g.addColorStop(0,s.bg);g.addColorStop(1,s.bg+'00');c.fillStyle=g;c.fillRect(Math.min(x0,x0+dir*f),0,f,H)}
-  const fv=dh*.18,bot=dy+dh;
-  if(dy>0){c.fillStyle=s.bg;c.fillRect(0,0,W,dy);const g=c.createLinearGradient(0,dy,0,dy+fv);g.addColorStop(0,s.bg);g.addColorStop(1,s.bg+'00');c.fillStyle=g;c.fillRect(0,dy,W,fv)}
-  if(bot<H-1){const g=c.createLinearGradient(0,bot-fv,0,bot);g.addColorStop(0,s.bg+'00');g.addColorStop(1,s.bg);c.fillStyle=g;c.fillRect(0,bot-fv,W,fv);c.fillStyle=s.bg;c.fillRect(0,bot,W,H-bot)}
  }
  let baseC=document.createElement('canvas'),blueC=document.createElement('canvas');
  async function size(){
@@ -364,7 +410,7 @@ render();
  }
  function dab(x,y){const g=mctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.55,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');mctx.fillStyle=g;mctx.beginPath();mctx.arc(x,y,R,0,7);mctx.fill()}
  function stroke(x,y){if(last){const dx=x-last.x,dy=y-last.y,n=Math.ceil(Math.hypot(dx,dy)/(R*.22));for(let k=1;k<=n;k++)dab(last.x+dx*k/n,last.y+dy*k/n)}else dab(x,y);last={x,y}}
- function draw2(){if(!set)return;ctx.drawImage(baseC,0,0);wctx.globalCompositeOperation='source-over';wctx.clearRect(0,0,W,H);wctx.drawImage(blueC,0,0);wctx.globalCompositeOperation='destination-in';wctx.drawImage(mask,0,0);ctx.drawImage(work,0,0)}
+ function draw2(){if(!set)return;ctx.clearRect(0,0,W,H);ctx.drawImage(baseC,0,0);wctx.globalCompositeOperation='source-over';wctx.clearRect(0,0,W,H);wctx.drawImage(blueC,0,0);wctx.globalCompositeOperation='destination-in';wctx.drawImage(mask,0,0);ctx.drawImage(work,0,0)}
  function frame(now){
   raf2=0;if(!visible||!set||document.hidden)return;
   if(!motionPref.matches){
